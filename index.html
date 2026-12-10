@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LeoPhilly</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+
+<header class="site-header" id="top">
+<h1>Hi! I'm Aryan. <span class="lead">I'm interested in:</span></h1>
+  <ul class="interests">
+    <li><strong>RL post-training:</strong> GRPO, preference optimization, making rewards and evals less noisy.</li>
+    <li><strong>Robotics:</strong> vision-language-action models (VLAs) and online RL on top of them.</li>
+  </ul>
+  <p>I graduated from UPenn with two degrees: Computer Science from Penn Engineering, and Economics from Wharton with majors in Statistics and Finance.</p>
+  <p class="contact">
+    <a href="mailto:nagariya@alumni.upenn.edu">nagariya@alumni.upenn.edu</a>
+    <a href="https://github.com/LeoPhilly">github.com/LeoPhilly</a>
+  </p>
+  <nav class="site-nav" aria-label="Sections">
+    <a href="#writing">Technical Writing</a>
+    <a href="#projects">RL &amp; Open Source</a>
+    <a href="#research">Research</a>
+    <a href="#publications">Publications</a>
+    <a href="#teaching">Teaching</a>
+    <a href="#experience">Experience</a>
+    <a href="#education">Education</a>
+    <a href="#skills">Skills</a>
+  </nav>
+</header>
+
+<!-- ============ TECHNICAL WRITING ============
+     To add a post:
+     1. Copy writing/post-template.html to writing/your-post-name.html and write the post there.
+     2. Add one <li> below, newest first:
+        <li><time datetime="2027-01-15">Jan 2027</time><a href="writing/your-post-name.html">Post title</a></li>
+-->
+<section id="writing">
+  <h2>Technical Writing</h2>
+  <ul class="posts">
+    <li><span class="kind">Design doc</span><a href="https://github.com/LeoPhilly/grpo-profiling-harness/blob/main/design_doc.md">GRPO Training Profiler</a></li>
+    <li><span class="kind">Design doc</span><a href="https://github.com/LeoPhilly/supplement-rebel-loss/blob/main/design_doc.md">REBEL-Style Loss for OpenRLHF</a></li>
+  </ul>
+</section>
+
+<section id="projects">
+  <h2>Reinforcement Learning Projects &amp; Open Source</h2>
+
+  <article class="entry">
+    <h3>REBEL-Style Loss for OpenRLHF</h3>
+    <p class="meta">Open-source contribution to OpenRLHF · Qwen2.5-1.5B, LoRA, UltraFeedback · Pull request #1247 (under review)</p>
+    <p class="links">
+      <a href="https://github.com/OpenRLHF/OpenRLHF/pull/1247">Pull request</a>
+      <a href="https://github.com/LeoPhilly/supplement-rebel-loss/blob/main/design_doc.md">Design doc</a>
+    </p>
+    <ul>
+      <li>Implemented an offline reward-gap regression loss inspired by REBEL (NeurIPS 2024) in OpenRLHF's DPO trainer, with 6 unit tests; set its scale η = 3.33 by matching IPO's target to the median reward margin.</li>
+      <li>Benchmarked it against DPO and IPO on 50K UltraFeedback pairs: 71.9% held-out preference accuracy vs. 73.0% (DPO) and 68.6% (IPO), with a gradient norm about 240× DPO's.</li>
+    </ul>
+  </article>
+
+  <article class="entry">
+    <h3>GRPO Training Profiler</h3>
+    <p class="meta">Independent project · Qwen2.5-1.5B, GSM8K, Hugging Face and vLLM colocated on one A100</p>
+    <p class="links">
+      <a href="https://github.com/LeoPhilly/grpo-profiling-harness">Code</a>
+      <a href="https://github.com/LeoPhilly/grpo-profiling-harness/blob/main/design_doc.md">Design doc</a>
+      <a href="https://forge.coreweave.com/wandb/an2353-project/grpo-profiling?nw=nwuseran2353">W&amp;B</a>
+    </p>
+    <ul>
+      <li>Designed an 11-phase timing harness (CUDA events plus CPU wall clock) for a colocated GRPO loop; validated phase attribution with GPU sleep-injection tests, leaving under 0.05% of step time unattributed.</li>
+      <li>Swept group size G from 4 to 32: tokens per second rose 5.8× (639 to 3,680) and cost per completion fell 4.1×, while generation's share of the step fell from 88.7% to 56.0% and backward's rose from 6.9% to 29.5%, moving the bottleneck toward training.</li>
+      <li>Diagnosed a train-inference log-probability drift with a token-by-token Hugging Face vs. vLLM comparison in bf16 and fp32: falsified the leading truncation-bug hypothesis, traced the gap to engine-level numerics, and ruled out learned weights with a checkpoint rerun.</li>
+    </ul>
+  </article>
+</section>
+
+<section id="research">
+  <h2>Research Experience</h2>
+  <article class="entry">
+    <h3>Independent research, senior year</h3>
+    <p class="meta">University of Pennsylvania · Self-directed with one collaborator; informally advised by Profs. Gilles Duranton and Benjamin Keys (Wharton Real Estate Department) · Senior year, 2023–2024</p>
+    <ul>
+      <li>Researched how fractional home equity could make homeownership more affordable. Designed a model in which owner-occupants sell investors a non-controlling share of their home's future appreciation while keeping full control, separating the home as an investment from the home as a place to live. Applied for Penn's President's Innovation Prize with the project, which became Abstract Home Technologies.</li>
+    </ul>
+  </article>
+</section>
+
+<section id="publications">
+  <h2>Publications and Writing</h2>
+  <article class="entry">
+    <h3><a href="https://drive.google.com/file/d/1ilcb_hSdWecZaih_HqTN3VZNPogY9DEG/view">The Hitchhiker's Guide to Pete's Galaxy</a></h3>
+    <p class="meta">Third edition, 2025</p>
+    <p>Student-written course notes for STAT/MKTG 4760/7760, Applied Probability Models in Marketing (Prof. Peter Fader). Completed the guide with Wyatt Currie in Spring 2024, building on notes begun by Sarah Ye.</p>
+  </article>
+  <article class="entry">
+    <h3><a href="https://drive.google.com/file/d/1zBnBI3xEclkgIG_PNylPEHv6dL21Tyfk/view">F = ma 2011–2019 Solutions Manual</a></h3>
+    <p class="meta">B. Kisačanin and E. K. Zhang, AAPT, 2019</p>
+    <p>Reviewed the solutions and contributed to them; named in the acknowledgements.</p>
+  </article>
+</section>
+
+<section id="teaching">
+  <h2>Teaching</h2>
+  <p>11 teaching assistant appointments across 9 semesters and two departments, 2021–2024, in courses enrolling roughly 1,700 students in total.</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th scope="col">Semester</th><th scope="col">Course</th><th scope="col">Role</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Spring 2024</td><td>Probability Models (MKTG/STAT 4760/7760)</td><td>Head TA; led a staff of 7</td></tr>
+        <tr><td>Fall 2023</td><td>Probability Models, <em>Wharton Executive MBA, San Francisco</em> (MKTG/STAT 7760)</td><td>Head TA</td></tr>
+        <tr><td>Fall 2023</td><td>Graduate Machine Learning (CIS 5200)</td><td>TA</td></tr>
+        <tr><td>Summer 2023</td><td>Probability Models, <em>Wharton Executive MBA</em> (MKTG/STAT 7760)</td><td>TA</td></tr>
+        <tr><td>Spring 2023</td><td>Probability Models (MKTG/STAT 4760/7760)</td><td>TA</td></tr>
+        <tr><td>Spring 2023</td><td>Graduate Machine Learning (CIS 5200)</td><td>TA</td></tr>
+        <tr><td>Summer 2022</td><td>Probability Models, <em>Wharton Executive MBA</em> (MKTG 7760)</td><td>TA</td></tr>
+        <tr><td>Spring 2022</td><td>Probability Models (MKTG/STAT 476/776)</td><td>TA</td></tr>
+        <tr><td>Fall 2021</td><td>Mathematical Foundations of CS (CIS 160)</td><td>TA</td></tr>
+        <tr><td>Summer 2021</td><td>Mathematical Foundations of CS, master's level (MCIT 592)</td><td>TA</td></tr>
+        <tr><td>Spring 2021</td><td>Mathematical Foundations of CS (CIS 160)</td><td>TA</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ul>
+    <li>Probability Models (Prof. Peter Fader): led weekly individual and group office hours for undergraduates, MBAs, and <em>Wharton Executive MBAs</em>, teaching Bayesian inference, stochastic processes, and customer-lifetime-value modeling.</li>
+    <li>Graduate Machine Learning: covered machine learning architectures, PyTorch, SVMs, and gradient descent.</li>
+    <li>Mathematical Foundations of CS: taught graph theory, combinatorics, and discrete proof techniques.</li>
+    <li>Both CS courses: held weekly office hours and created and graded homework assignments and exams.</li>
+  </ul>
+</section>
+
+<section id="experience">
+  <h2>Professional and Leadership Experience</h2>
+
+  <article class="entry">
+    <h3>Abstract Home Technologies</h3>
+    <p class="meta">Founder · San Francisco Bay Area · Oct 2024 – Present</p>
+    <ul>
+      <li>Founded an AI real estate startup, spun out of independent research during my senior year, to make homeownership more affordable through fractional equity and flexible mortgages; ran 50+ discovery interviews with prospective users to test demand.</li>
+      <li>Compared XGBoost, AdaBoost, and random forest valuation models with feature selection on public listing data, benchmarked against Zillow's Zestimate; extended the best model to price fractional-equity stakes and flexible mortgages.</li>
+      <li>Automated the prediction pipeline and simulated risk-adjusted returns for city-level home-equity indexes and mortgages with deferred-payment windows.</li>
+    </ul>
+  </article>
+
+  <article class="entry">
+    <h3><a href="https://ai-analytics.wharton.upenn.edu/for-students/wharton-analytics-fellows/">Wharton Analytics Fellows</a></h3>
+    <p class="meta">Board Member &amp; Technical Co-Lead · Philadelphia, PA · Sep 2021 – May 2024</p>
+    <ul>
+      <li>Selected to the 5-person student board of Wharton Analytics Fellows, a selective Wharton fellowship program, managing 50+ student consultants (undergraduate, master's, MBA) on projects for clients including Comcast, Zillow, Lowe's, and IKEA.</li>
+      <li>IKEA (Technical Co-Lead): directed a team analyzing customer data to build ML pricing-optimization models; segmented customers to forecast demand and presented strategies to 30+ leaders at IKEA US headquarters.</li>
+      <li>Master Kong (Junior Analyst): used ML techniques for price-sensitivity analysis across product lines to identify optimal pricing relative to feature sets.</li>
+    </ul>
+  </article>
+
+  <article class="entry">
+    <h3>Lex Analytics</h3>
+    <p class="meta">Full Stack Engineer Intern · Jun – Aug 2021</p>
+    <ul>
+      <li>Joined an early-stage education technology startup as its first engineer: set up the Firebase database, designed and built the website front end in React, and shipped the company's Zoom App end to end.</li>
+    </ul>
+  </article>
+
+  <article class="entry">
+    <h3><a href="https://wsb.wharton.upenn.edu/wharton-sports-analytics-journal/">Wharton Sports Analytics and Research Journal</a></h3>
+    <p class="meta">Board Member and Editorial Committee · Philadelphia, PA · Senior year, 2023–2024</p>
+    <ul>
+      <li>Recruited members and co-created a student club to run the journal's editorial process.</li>
+      <li>Served on the editorial committee, reviewing submitted articles.</li>
+    </ul>
+  </article>
+
+  <article class="entry">
+    <h3>Wharton Undergraduate Data Analytics Club (WUDAC)</h3>
+    <p class="meta">Vice President of Education (2022–2024) · Philadelphia, PA · Member 2021–2024</p>
+    <ul>
+      <li>Organized the club's weekly teaching sessions for about 25 members, covering machine learning methods such as k-means clustering and random forests.</li>
+    </ul>
+  </article>
+</section>
+
+<section id="education">
+  <h2>Education</h2>
+  <article class="entry">
+    <h3>University of Pennsylvania</h3>
+    <p class="meta">Philadelphia, PA · Graduated May 2024</p>
+    <ul>
+      <li>B.S.E. in Computer Science, School of Engineering</li>
+      <li>B.S. in Economics, The Wharton School</li>
+      <li>Majors: Computer Science, Statistics, and Finance</li>
+    </ul>
+    <!-- Selected courses: numbers and titles from the transcript, grouped into four areas. No grades.
+         A graduate-level course gets class="grad" on its <li>, which sets its title in italics. -->
+    <h4>Selected courses</h4>
+    <p class="course-note"><em>Italics</em> mark graduate-level courses: 500-level courses (5000-level in Penn's four-digit numbering) are Master's-level.</p>
+    <dl class="courses">
+      <dt>Computer Science</dt>
+      <dd><ul>
+        <li><span class="num">CIS 120</span><span class="title">Programming Languages and Techniques I</span></li>
+        <li><span class="num">CIS 160</span><span class="title">Mathematical Foundations of Computer Science</span></li>
+        <li><span class="num">CIS 121</span><span class="title">Programming Languages and Techniques II</span></li>
+        <li><span class="num">CIS 192</span><span class="title">Python Programming</span></li>
+        <li><span class="num">CIS 240</span><span class="title">Introduction to Computer Systems</span></li>
+        <li><span class="num">CIS 262</span><span class="title">Automata, Computability, and Complexity</span></li>
+        <li><span class="num">CIS 320</span><span class="title">Introduction to Algorithms</span></li>
+        <li><span class="num">CIS 4230</span><span class="title">Ethical Algorithm Design</span></li>
+        <li><span class="num">NETS 4120</span><span class="title">Algorithmic Game Theory</span></li>
+        <li><span class="num">CIS 3800</span><span class="title">Computer Operating Systems</span></li>
+        <li><span class="num">CIS 4710</span><span class="title">Computer Organization and Design</span></li>
+        <li><span class="num">CIS 4000, 4010</span><span class="title">Senior Project</span></li>
+      </ul></dd>
+      <dt>Data Science</dt>
+      <dd><ul>
+        <li class="grad"><span class="num">CIS 5200</span><span class="title">Machine Learning</span></li>
+        <li class="grad"><span class="num">CIS 545</span><span class="title">Big Data Analytics</span></li>
+        <li class="grad"><span class="num">ESE 542</span><span class="title">Statistics for Data Science</span></li>
+        <li><span class="num">NETS 2120</span><span class="title">Scalable and Cloud Computing</span></li>
+      </ul></dd>
+      <dt>Statistics</dt>
+      <dd><ul>
+        <li class="grad"><span class="num">STAT 705</span><span class="title">Statistical Computing with R</span></li>
+        <li><span class="num">STAT 430</span><span class="title">Probability</span></li>
+        <li><span class="num">STAT 476</span><span class="title">Applied Probability Models in Marketing</span></li>
+        <li><span class="num">STAT 4330</span><span class="title">Stochastic Processes</span></li>
+      </ul></dd>
+      <dt>Finance</dt>
+      <dd><ul>
+        <li><span class="num">FNCE 100</span><span class="title">Corporate Finance</span></li>
+        <li><span class="num">FNCE 1018</span><span class="title">Monetary Economics and the Global Economy (Honors)</span></li>
+        <li><span class="num">FNCE 2170</span><span class="title">Financial Derivatives</span></li>
+        <li><span class="num">FNCE 2050</span><span class="title">Investment Management</span></li>
+        <li><span class="num">FNCE 2070</span><span class="title">Valuation</span></li>
+        <li><span class="num">FNCE 2910</span><span class="title">Corporate Restructuring</span></li>
+      </ul></dd>
+    </dl>
+  </article>
+</section>
+
+<section id="skills">
+  <h2>Skills</h2>
+  <ul>
+    <li><strong>Frameworks and tools:</strong> PyTorch, JAX, Weights &amp; Biases, Python</li>
+    <li><strong>Methods:</strong> RL post-training (GRPO), distributed training, ML modeling, statistical analysis, data science, financial modeling</li>
+  </ul>
+</section>
+
+</main>
+</body>
+</html>
