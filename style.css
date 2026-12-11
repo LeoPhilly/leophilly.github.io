@@ -64,6 +64,7 @@ section > h2 { font-family: var(--sans); font-size: 0.85rem; font-weight: 600; l
 .posts { list-style: none; padding: 0; gap: 0.55rem; }
 .posts li { display: flex; flex-wrap: wrap; gap: 0.15rem 0.9rem; align-items: baseline; }
 .posts time, .posts .kind { font-family: var(--sans); font-size: 0.88rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.posts .kind { flex: 0 0 8.5em; }
 
 /* Teaching table */
 .table-wrap { overflow-x: auto; }
